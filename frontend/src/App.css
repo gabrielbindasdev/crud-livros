@@ -1,0 +1,166 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f1f3f5;
+  color: #333;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 50px 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #263b5e;
+  margin-bottom: 30px;
+}
+
+h2 {
+  margin: 25px 0 15px;
+  color: #333;
+}
+
+.formulario-cadastro {
+  width: 350px;
+  margin: 0 auto;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 350px;
+}
+
+input {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+input:focus {
+  outline: none;
+  border-color: #263b5e;
+}
+
+button {
+  padding: 12px;
+  background-color: #263b5e;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #184f8f;
+}
+
+.imagem-logo {
+  width: 130px;
+  height: 60px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px auto;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 12px;
+
+}
+
+th {
+  background-color: #294568;
+  color: rgb(255, 246, 246);
+}
+
+.formulario-livro {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 400px;
+    margin: 20px auto;
+    padding: 25px;
+}
+
+.formulario-livro input {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.formulario-livro button {
+    padding: 12px;
+    cursor: pointer;
+}
+
+.botao-deletar:hover {
+  background-color: red;
+} 
+
+.relatorio-livros{
+
+  font-size: 50px;
+  border: 2px solid #263b5b;
+  border-radius: 12px;
+  padding: 4px;
+  margin: 30px auto;
+  width: 300px;
+  text-align: center;
+    
+  
+}
+
+.paginacao {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin: 25px;
+}
+
+.paginacao button {
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 6px;
+    background-color: #263b5b;
+    color: white;
+}
+
+.relatorio-livros {
+    font-size: 16px;
+    border: 2px solid #263b5b;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 30px auto;
+    width: 350px;
+    text-align: center;
+}
+
+.relatorio-livros h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+.relatorio-livros h1 {
+    font-size: 56px;
+    margin: 10px 0;
+}
