@@ -29,6 +29,7 @@ const estadoInicial = {
 };
 
 
+
 function reducer(estado, acao) {
 
     switch (acao.type) {
@@ -478,7 +479,6 @@ function Livros() {
         excluirMutation.mutate(id);
 
     }
-
 
     return (
 
