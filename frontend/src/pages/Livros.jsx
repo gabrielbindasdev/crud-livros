@@ -19,20 +19,11 @@ const estadoInicial = {
     idEdicao: null,
 
     idBusca: "",
-    livroEncontrado: null,
     idBuscaEdicao: "",
 
     autorBusca: "",
-    livrosEncontrados: [],
-    buscouAutor: false,
-
     anoBusca: "",
-    livrosEncontradosPeloAno: [],
-    buscouAno: false,
-
     tituloBusca: "",
-    livrosEncontradosPeloTitulo: [],
-    buscouPeloTitulo: false,
 
     paginaAtual: 0
 };
@@ -48,12 +39,6 @@ function reducer(estado, acao) {
                 [acao.campo]: acao.valor
             };
 
-        case "LIVRO_ENCONTRADO":
-            return {
-                ...estado,
-                livroEncontrado: acao.livro
-            };
-
         case "PREPARAR_EDICAO":
             return {
                 ...estado,
@@ -61,27 +46,6 @@ function reducer(estado, acao) {
                 autor: acao.livro.autor,
                 anoPublicacao: acao.livro.anoPublicacao,
                 idEdicao: acao.livro.id
-            };
-
-        case "RESULTADOS_AUTOR":
-            return {
-                ...estado,
-                livrosEncontrados: acao.livros,
-                buscouAutor: true
-            };
-
-        case "RESULTADOS_ANO":
-            return {
-                ...estado,
-                livrosEncontradosPeloAno: acao.livros,
-                buscouAno: true
-            };
-
-        case "RESULTADOS_TITULO":
-            return {
-                ...estado,
-                livrosEncontradosPeloTitulo: acao.livros,
-                buscouPeloTitulo: true
             };
 
         case "LIMPAR_FORMULARIO":
@@ -101,8 +65,6 @@ function reducer(estado, acao) {
 
 function Livros() {
 
-    // USE REDUCER
-
     const [estado, dispatch] = useReducer(
         reducer,
         estadoInicial
@@ -111,6 +73,7 @@ function Livros() {
 
     const queryClient = useQueryClient();
 
+
     const {
         titulo,
         autor,
@@ -118,20 +81,11 @@ function Livros() {
         idEdicao,
 
         idBusca,
-        livroEncontrado,
         idBuscaEdicao,
 
         autorBusca,
-        livrosEncontrados,
-        buscouAutor,
-
         anoBusca,
-        livrosEncontradosPeloAno,
-        buscouAno,
-
         tituloBusca,
-        livrosEncontradosPeloTitulo,
-        buscouPeloTitulo,
 
         paginaAtual
     } = estado;
@@ -159,13 +113,13 @@ function Livros() {
     const setAnoBusca = (valor) => alterarCampo("anoBusca", valor);
     const setTituloBusca = (valor) => alterarCampo("tituloBusca", valor);
 
+
     const {
         data: paginaLivros,
-        isLoading,
-        isError,
-        error
+        isLoading: carregandoPagina,
+        isError: erroPagina,
+        error: erroDaPagina
     } = useQuery({
-
 
         queryKey: ["livros", paginaAtual],
 
@@ -180,12 +134,11 @@ function Livros() {
                     }
                 }
             );
-z
+
             return resposta.data;
         }
 
     });
-
 
 
     const livros = paginaLivros?.content ?? [];
@@ -193,6 +146,183 @@ z
     const totalLivros = paginaLivros?.totalElements ?? 0;
 
     const totalPaginas = paginaLivros?.totalPages ?? 0;
+
+
+    const {
+        data: livroEncontrado,
+        isLoading: carregandoId,
+        isError: erroId,
+        error: erroDaBuscaId,
+        refetch: refazerBuscaId
+    } = useQuery({
+
+        queryKey: ["livro", "id", idBusca],
+
+        queryFn: async ({ queryKey }) => {
+
+            const id = queryKey[2];
+
+            const resposta = await axios.get(
+                `http://localhost:8080/livros/buscarporid/${id}`
+            );
+
+            return resposta.data;
+        },
+
+        enabled: false
+    });
+
+
+    const {
+        isError: erroBuscaEdicao,
+        error: erroDaBuscaEdicao,
+        refetch: refazerBuscaEdicao
+    } = useQuery({
+
+        queryKey: ["livro", "editar", idBuscaEdicao],
+
+        queryFn: async ({ queryKey }) => {
+
+            const id = queryKey[2];
+
+            const resposta = await axios.get(
+                `http://localhost:8080/livros/buscarporid/${id}`
+            );
+
+            return resposta.data;
+        },
+
+        enabled: false
+    });
+
+
+    const {
+        data: livrosEncontrados,
+        isLoading: carregandoAutor,
+        isError: erroAutor,
+        error: erroDaBuscaAutor,
+        isSuccess: buscouAutor,
+        refetch: refazerBuscaAutor
+    } = useQuery({
+
+        queryKey: ["livros", "autor", autorBusca],
+
+        queryFn: async ({ queryKey }) => {
+
+            const autor = queryKey[2];
+
+            const resposta = await axios.get(
+                `http://localhost:8080/livros/buscarpeloautor/${autor}`
+            );
+
+            return resposta.data;
+        },
+
+        enabled: false
+    });
+
+
+    const {
+        data: livrosEncontradosPeloAno,
+        isLoading: carregandoAno,
+        isError: erroAno,
+        error: erroDaBuscaAno,
+        isSuccess: buscouAno,
+        refetch: refazerBuscaAno
+    } = useQuery({
+
+        queryKey: ["livros", "ano", anoBusca],
+
+        queryFn: async ({ queryKey }) => {
+
+            const ano = queryKey[2];
+
+            const resposta = await axios.get(
+                `http://localhost:8080/livros/buscarpeloano/${ano}`
+            );
+
+            return resposta.data;
+        },
+
+        enabled: false
+    });
+
+
+    const {
+        data: livrosEncontradosPeloTitulo,
+        isLoading: carregandoTitulo,
+        isError: erroTitulo,
+        error: erroDaBuscaTitulo,
+        isSuccess: buscouPeloTitulo,
+        refetch: refazerBuscaTitulo
+    } = useQuery({
+
+        queryKey: ["livros", "titulo", tituloBusca],
+
+        queryFn: async ({ queryKey }) => {
+
+            const titulo = queryKey[2];
+
+            const resposta = await axios.get(
+                `http://localhost:8080/livros/buscarpelotitulo/${titulo}`
+            );
+
+            return resposta.data;
+        },
+
+        enabled: false
+    });
+
+
+    async function buscarlivroporid() {
+
+        await refazerBuscaId();
+
+    }
+
+
+    async function buscarlivroporidparaatualizar() {
+
+        const resultado = await refazerBuscaEdicao();
+
+        if (resultado.isError) {
+
+            alert("Esse ID de livro não existe");
+
+            return;
+        }
+
+        if (resultado.data) {
+
+            dispatch({
+                type: "PREPARAR_EDICAO",
+                livro: resultado.data
+            });
+
+        }
+
+    }
+
+
+    async function buscarpeloautor() {
+
+        await refazerBuscaAutor();
+
+    }
+
+
+    async function buscarpeloano() {
+
+        await refazerBuscaAno();
+
+    }
+
+
+    async function buscarpelotitulo() {
+
+        await refazerBuscaTitulo();
+
+    }
 
 
     const cadastrarMutation = useMutation({
@@ -213,6 +343,7 @@ z
             dispatch({
                 type: "LIMPAR_FORMULARIO"
             });
+
             await queryClient.invalidateQueries({
                 queryKey: ["livros"]
             });
@@ -241,6 +372,7 @@ z
         cadastrarMutation.mutate(livro);
 
     }
+
 
     const atualizarMutation = useMutation({
 
@@ -294,7 +426,6 @@ z
     }
 
 
-
     const excluirMutation = useMutation({
 
         mutationFn: (id) => {
@@ -334,7 +465,7 @@ z
     });
 
 
-    async function excluirLivro(id) {
+    function excluirLivro(id) {
 
         const confirmar = window.confirm(
             "Tem certeza que deseja excluir este livro?"
@@ -348,136 +479,6 @@ z
 
     }
 
-
-    async function buscarlivroporidparaatualizar(id) {
-
-        try {
-
-            const resposta = await axios.get(
-                `http://localhost:8080/livros/buscarporid/${id}`
-            );
-
-            dispatch({
-                type: "PREPARAR_EDICAO",
-                livro: resposta.data
-            });
-
-        } catch (erro) {
-
-            console.log("Erro:", erro);
-            alert("Esse ID de livro não existe");
-
-        }
-
-    }
-
-
-
-    async function buscarlivroporid(id) {
-
-        try {
-
-            const resposta = await axios.get(
-                `http://localhost:8080/livros/buscarporid/${id}`
-            );
-
-            dispatch({
-                type: "LIVRO_ENCONTRADO",
-                livro: resposta.data
-            });
-
-        } catch (erro) {
-
-            console.log(erro);
-            alert("Erro ao buscar livro com ID " + id);
-
-        }
-
-    }
-
-
-    async function buscarpeloautor() {
-
-        dispatch({
-            type: "RESULTADOS_AUTOR",
-            livros: []
-        });
-
-        try {
-
-            const resposta = await axios.get(
-                `http://localhost:8080/livros/buscarpeloautor/${autorBusca}`
-            );
-
-            dispatch({
-                type: "RESULTADOS_AUTOR",
-                livros: resposta.data
-            });
-
-        } catch (erro) {
-
-            console.error("Erro ao buscar pelo autor:", erro);
-
-        }
-
-    }
-
-
-    async function buscarpeloano() {
-
-        dispatch({
-            type: "RESULTADOS_ANO",
-            livros: []
-        });
-
-        try {
-
-            const resposta = await axios.get(
-                `http://localhost:8080/livros/buscarpeloano/${anoBusca}`
-            );
-
-            dispatch({
-                type: "RESULTADOS_ANO",
-                livros: resposta.data
-            });
-
-        } catch (erro) {
-
-            console.error("Erro ao buscar pelo ano:", erro);
-
-        }
-
-    }
-
-
-    async function buscarpelotitulo() {
-
-        dispatch({
-            type: "RESULTADOS_TITULO",
-            livros: []
-        });
-
-        try {
-
-            const resposta = await axios.get(
-                `http://localhost:8080/livros/buscarpelotitulo/${tituloBusca}`
-            );
-
-            dispatch({
-                type: "RESULTADOS_TITULO",
-                livros: resposta.data
-            });
-
-        } catch (erro) {
-
-            console.error("Erro ao buscar pelo título:", erro);
-
-        }
-
-    }
-
-
-    // JSX
 
     return (
 
@@ -494,13 +495,20 @@ z
             </div>
 
 
-
             <BuscaPorId
                 idBusca={idBusca}
                 setIdBusca={setIdBusca}
                 buscarLivro={buscarlivroporid}
-                livroEncontrado={livroEncontrado}
+                livroEncontrado={livroEncontrado ?? null}
             />
+
+            {carregandoId && (
+                <p>Buscando livro...</p>
+            )}
+
+            {erroId && (
+                <p>Erro ao buscar livro: {erroDaBuscaId.message}</p>
+            )}
 
 
             <h2>Buscar livro para editar</h2>
@@ -513,12 +521,14 @@ z
             />
 
             <button
-                onClick={() =>
-                    buscarlivroporidparaatualizar(idBuscaEdicao)
-                }
+                onClick={buscarlivroporidparaatualizar}
             >
                 Buscar livro
             </button>
+
+            {erroBuscaEdicao && (
+                <p>Erro ao buscar livro: {erroDaBuscaEdicao.message}</p>
+            )}
 
 
             <BuscaPorAutor
@@ -526,8 +536,17 @@ z
                 setAutorBusca={setAutorBusca}
                 buscarpeloautor={buscarpeloautor}
                 buscouAutor={buscouAutor}
-                livrosEncontrados={livrosEncontrados}
+                livrosEncontrados={livrosEncontrados ?? []}
             />
+
+            {carregandoAutor && (
+                <p>Buscando por autor...</p>
+            )}
+
+            {erroAutor && (
+                <p>Erro ao buscar por autor: {erroDaBuscaAutor.message}</p>
+            )}
+
 
             <FormularioLivro
                 titulo={titulo}
@@ -545,6 +564,7 @@ z
                 atualizarLivro={atualizarLivro}
             />
 
+
             {(cadastrarMutation.isPending || atualizarMutation.isPending) && (
                 <p>Salvando livro...</p>
             )}
@@ -553,40 +573,54 @@ z
             <BuscarPeloAno
                 anoBusca={anoBusca}
                 setAnoBusca={setAnoBusca}
-
                 buscarpeloano={buscarpeloano}
-
                 buscouAno={buscouAno}
-                livrosEncontradosPeloAno={livrosEncontradosPeloAno}
+                livrosEncontradosPeloAno={livrosEncontradosPeloAno ?? []}
             />
+
+            {carregandoAno && (
+                <p>Buscando por ano...</p>
+            )}
+
+            {erroAno && (
+                <p>Erro ao buscar por ano: {erroDaBuscaAno.message}</p>
+            )}
 
 
             <BuscaPorTitulo
                 tituloBusca={tituloBusca}
                 setTituloBusca={setTituloBusca}
-
                 buscarpelotitulo={buscarpelotitulo}
-
                 buscouPeloTitulo={buscouPeloTitulo}
-                livrosEncontradosPeloTitulo={livrosEncontradosPeloTitulo}
+                livrosEncontradosPeloTitulo={livrosEncontradosPeloTitulo ?? []}
             />
+
+            {carregandoTitulo && (
+                <p>Buscando por título...</p>
+            )}
+
+            {erroTitulo && (
+                <p>Erro ao buscar por título: {erroDaBuscaTitulo.message}</p>
+            )}
+
+
             <h2>Livros cadastrados</h2>
 
-            {isLoading && (
+            {carregandoPagina && (
                 <p>Carregando livros...</p>
             )}
 
-            {isError && (
-                <p>Erro ao carregar livros: {error.message}</p>
+            {erroPagina && (
+                <p>Erro ao carregar livros: {erroDaPagina.message}</p>
             )}
 
-            {!isLoading && !isError && livros.length === 0 && (
+            {!carregandoPagina && !erroPagina && livros.length === 0 && (
 
                 <p>Nenhum livro cadastrado.</p>
 
             )}
 
-            {!isLoading && !isError && livros.length > 0 && (
+            {!carregandoPagina && !erroPagina && livros.length > 0 && (
 
                 <table>
 
@@ -637,11 +671,12 @@ z
 
             )}
 
+
             <div className="paginacao">
 
                 <button
                     onClick={() => alterarCampo("paginaAtual", paginaAtual - 1)}
-                    disabled={paginaAtual === 0 || isLoading}
+                    disabled={paginaAtual === 0 || carregandoPagina}
                 >
                     Anterior
                 </button>
@@ -652,7 +687,7 @@ z
 
                 <button
                     onClick={() => alterarCampo("paginaAtual", paginaAtual + 1)}
-                    disabled={paginaAtual >= totalPaginas - 1 || isLoading}
+                    disabled={paginaAtual >= totalPaginas - 1 || carregandoPagina}
                 >
                     Próximo
                 </button>
