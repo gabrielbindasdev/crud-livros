@@ -14,6 +14,8 @@ function BuscarPeloAno({
             <input
                 type="number"
                 placeholder="Buscar pelo ano"
+                min="1"
+                 max="2027"
                 value={anoBusca}
                 onChange={(e) => setAnoBusca(e.target.value)}
             />

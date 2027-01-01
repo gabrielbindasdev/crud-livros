@@ -37,6 +37,8 @@ function FormularioLivro({
             <input
                 type="number"
                 placeholder="Ano de publicação"
+                min="1"
+                max="2027"
                 value={anoPublicacao}
                 onChange={(e) => setAnoPublicacao(e.target.value)}
             />

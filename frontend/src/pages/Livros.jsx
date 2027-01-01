@@ -124,21 +124,21 @@ function Livros() {
 
         queryKey: ["livros", paginaAtual],
 
-        queryFn: async () => {
+        queryFn: async ({ queryKey }) => {
+            const pagina = queryKey[1];
 
-            const resposta = await axios.get(
-                "http://localhost:8080/livros/page",
-                {
-                    params: {
-                        page: paginaAtual,
-                        size: 5
-                    }
-                }
-            );
-
-            return resposta.data;
+        const resposta = await axios.get(
+        "http://localhost:8080/livros/page",
+        {
+            params: {
+                page: pagina,
+                size: 5
+            }
         }
+    );
 
+    return resposta.data;
+    }
     });
 
 
@@ -247,6 +247,7 @@ function Livros() {
 
         enabled: false
     });
+
 
 
     const {
@@ -427,6 +428,7 @@ function Livros() {
     }
 
 
+
     const excluirMutation = useMutation({
 
         mutationFn: (id) => {
@@ -464,7 +466,6 @@ function Livros() {
         }
 
     });
-
 
     function excluirLivro(id) {
 
@@ -516,6 +517,8 @@ function Livros() {
             <input
                 type="number"
                 placeholder="Digite o ID do livro"
+                min="1"
+                max="2027"
                 value={idBuscaEdicao}
                 onChange={(e) => setIdBuscaEdicao(e.target.value)}
             />
